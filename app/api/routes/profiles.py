@@ -34,6 +34,7 @@ async def follow_for_user(
     user: User = Depends(get_current_user_authorizer()),
     profiles_repo: ProfilesRepository = Depends(get_repository(ProfilesRepository)),
 ) -> ProfileInResponse:
+    
     if user.username == profile.username:
         raise HTTPException(
             status_code=HTTP_400_BAD_REQUEST,
