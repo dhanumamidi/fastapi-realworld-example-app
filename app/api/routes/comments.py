@@ -33,6 +33,7 @@ async def list_comments_for_article(
     user: Optional[User] = Depends(get_current_user_authorizer(required=False)),
     comments_repo: CommentsRepository = Depends(get_repository(CommentsRepository)),
 ) -> ListOfCommentsInResponse:
+    
     comments = await comments_repo.get_comments_for_article(article=article, user=user)
     return ListOfCommentsInResponse(comments=comments)
 
